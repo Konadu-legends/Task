@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101a2b">
+  <title>CivicPulse — Community Response Desk</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">C</span><span>Civic<span class="brand-light">Pulse</span><small>COMMUNITY RESPONSE DESK</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav active" href="#"><span>▦</span> Overview</a>
+      <a class="nav" href="#reports"><span>◎</span> Issue reports</a>
+      <div class="sidebar-note"><div class="pulse-dot"></div><div><b>Local response network</b><small>Track community issues in one place.</small></div></div>
+      <div class="sidebar-bottom"><span class="avatar">CP</span><span><b>Community Desk</b><small>Local administrator</small></span></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><div><div class="eyebrow">COMMUNITY OPERATIONS / OVERVIEW</div><h1>Response dashboard</h1><p>Report local problems. Follow every response.</p></div><button class="primary" id="openForm">＋ New report</button></header>
+
+      <section class="stats">
+        <article class="stat-card"><div class="stat-top"><span>Total reports</span><span class="stat-icon blue">▤</span></div><strong id="total">0</strong><small>All recorded reports</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Open</span><span class="stat-icon amber">◷</span></div><strong id="open">0</strong><small>Awaiting attention</small></article>
+        <article class="stat-card"><div class="stat-top"><span>In progress</span><span class="stat-icon violet">↗</span></div><strong id="progress">0</strong><small>Being worked on</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Resolved</span><span class="stat-icon green">✓</span></div><strong id="resolved">0</strong><small>Marked as completed</small></article>
+      </section>
+
+      <section class="content-card" id="reports">
+        <div class="section-head"><div><div class="eyebrow">LIVE REGISTER</div><h2>Community reports</h2><p>Browse, search and update reports as they move through the response process.</p></div><div class="urgent-pill"><span></span><b id="urgent">0</b> urgent</div></div>
+        <div class="toolbar"><label class="search">⌕ <input id="search" placeholder="Search reports, IDs or locations..."></label><select id="statusFilter"><option>All</option><option>Open</option><option>In progress</option><option>Resolved</option></select><button class="sort-btn" id="directionBtn" title="Toggle traversal direction">↓ Newest first</button></div>
+        <div class="table-wrap"><table><thead><tr><th>REPORT</th><th>CATEGORY</th><th>LOCATION</th><th>PRIORITY</th><th>STATUS</th><th>REPORTED</th><th></th></tr></thead><tbody id="ticketRows"><tr><td colspan="7" class="empty">Loading reports...</td></tr></tbody></table></div>
+        <div class="list-footer"><span id="listCount">0 records</span><span class="list-indicator"><i></i> Doubly linked list · forward / backward traversal</span></div>
+      </section>
+      <footer> C I V I C P U L S E <span>Community issue tracking prototype</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modal">
+    <form class="modal" id="ticketForm">
+      <div class="modal-head"><div><div class="eyebrow">CREATE A RECORD</div><h2>Submit a community report</h2><p>Describe the issue so it can be tracked.</p></div><button type="button" class="close" id="closeForm">×</button></div>
+      <label>Issue title<input name="title" required minlength="4" maxlength="90" placeholder="e.g. Water pipe leaking near junction"></label>
+      <div class="form-grid"><label>Category<select name="category"><option>Water</option><option>Electricity</option><option>Sanitation</option><option>Roads</option><option>Internet</option><option>Other</option></select></label><label>Priority<select name="priority"><option>Low</option><option selected>Medium</option><option>High</option><option>Urgent</option></select></label></div>
+      <label>Location<input name="location" required minlength="2" placeholder="Street, landmark or neighbourhood"></label>
+      <label>Description <span class="optional">OPTIONAL</span><textarea name="description" rows="3" maxlength="1000" placeholder="Add details that may help the response team..."></textarea></label>
+      <div class="form-actions"><button type="button" class="secondary" id="cancelForm">Cancel</button><button class="primary" type="submit">Create report →</button></div>
+      <div class="form-error" id="formError"></div>
+    </form>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
